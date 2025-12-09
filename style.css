@@ -1,0 +1,256 @@
+/* ====== BASIS RESET ====== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #ffffff;      /* Hele pagina wit */
+  
+}
+
+/* ====== CONTAINER ====== */
+/* Houdt de content mooi gecentreerd met wat margin links/rechts */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ====== HEADER / TOPBAR ====== */
+.topbar {
+  width: 100%;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;   /* dun lijntje onder de header */
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 0;
+}
+
+/* Logo links */
+.logo img {
+  height: 48px;    /* pas aan als het logo anders schaalt */
+  width: auto;
+}
+
+/* ====== NAVIGATIE ====== */
+.main-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  background: #00429b;      /* blauwe balk/pil */
+  border-radius: 999px;
+  padding: 10px 40px;
+}
+
+.main-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ====== AFSPRAAK KNOP ====== */
+.btn-appointment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 26px;
+  background: #00429b;
+  border-radius: 999px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+.btn-appointment:hover {
+  background: #00347a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* ====== CONTENT ====== */
+.content {
+  padding: 32px 0;
+  min-height: calc(100vh - 80px); /* zorgt dat de pagina de hoogte vult */
+}
+
+.content-wrapper {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.text-section {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-section {
+  flex-shrink: 0;
+}
+
+.profile-image {
+  width: 300px;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.content h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.content h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: #00429b;
+}
+
+.content p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 900px) {
+  .topbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .main-nav {
+    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .btn-appointment {
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 900px) {
+  .content-wrapper {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .profile-image {
+    width: 250px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 8px 16px;
+  }
+
+  .profile-image {
+    width: 200px;
+  }
+}
+
+/* ====== FORMULIER ====== */
+
+.form {
+  margin-top: 24px;
+  max-width: 600px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.form-row-inline {
+  flex-direction: row;
+  gap: 16px;
+}
+
+.form-row-inline > div {
+  flex: 1;
+}
+
+.form label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form input,
+.form textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: #00429b;
+  box-shadow: 0 0 0 1px #00429b20;
+}
+
+/* Op kleine schermen inline velden onder elkaar */
+@media (max-width: 600px) {
+  .form-row-inline {
+    flex-direction: column;
+  }
+}
+
+/* ============================================
+   PART2 — Tekstblok tot de helft van het scherm (Optie A)
+   ============================================ */
+.half {
+  width: 50vw;               /* exacte helft van de schermbreedte */
+  max-width: none;
+  box-sizing: border-box;
+  padding: 1rem 0;
+  line-height: 1.6;
+
+  position: relative;        /* nodig voor left + transform */
+  left: 50%;                 /* startpunt op midden van scherm */
+  transform: translateX(-50%); /* centreert perfect */
+
+  background: rgba(0, 66, 155, 0.04); /* zachte debug achtergrond */
+}
+
+/* Container override (laat ik staan zoals jij had) */
+.container.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+

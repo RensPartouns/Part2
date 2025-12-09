@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Afspraak maken - PART2 Interim</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER (zelfde als op index) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        <a href="home.html">
+          <img src="assets/Logo.png" alt="PART2 Interim">
+        </a>
+      </div>
+
+      <nav class="main-nav">
+        <a href="home.html">Home</a>
+        <a href="#contact">Contact</a>
+        <a href="#blog">Blog</a>
+        <a href="#disclaimer">Disclaimer</a>
+      </nav>
+
+      <a href="afspraak.html" class="btn-appointment">Afspraak</a>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="container content">
+    <h1>Afspraak maken</h1>
+    <p>
+      Vul hieronder je gegevens in om een afspraak in te plannen. We nemen zo snel mogelijk contact met je op.
+    </p>
+
+    <form class="form" action="verstuur_afspraak.php"  method="post">
+      <div class="form-row">
+        <label for="naam">Naam*</label>
+        <input type="text" id="naam" name="naam" required>
+      </div>
+
+      <div class="form-row">
+        <label for="email">E-mailadres*</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-row">
+        <label for="telefoon">Telefoonnummer</label>
+        <input type="tel" id="telefoon" name="telefoon" placeholder="+31 6 12345678">
+      </div>
+
+      <div class="form-row form-row-inline">
+        <div>
+          <label for="datum">Voorkeursdatum*</label>
+          <input type="date" id="datum" name="datum" required>
+        </div>
+        <div>
+          <label for="tijd">Voorkeurstijd</label>
+          <input type="time" id="tijd" name="tijd">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="bericht">Toelichting / vraag</label>
+        <textarea id="bericht" name="bericht" rows="5"
+          placeholder="Beschrijf kort waar de afspraak over gaat..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-appointment">
+        Verstuur afspraakaanvraag
+      </button>
+    </form>
+  </main>
+</body>
+</html>
